@@ -1,0 +1,22 @@
+{
+    "compras": [
+        {
+            "precio": 67,
+            "nombre": "mesa",
+            "descripcion": "es una mesa",
+            "unidades": 4
+        },
+        {
+            "precio": 23,
+            "nombre": "silla",
+            "descripcion": "es una silla",
+            "unidades": 6
+        },
+        {
+            "precio": 420,
+            "nombre": "ordenador",
+            "descripcion": "es un ordenador",
+            "unidades": 2
+        }
+    ]
+}
