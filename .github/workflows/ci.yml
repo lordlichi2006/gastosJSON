@@ -1,0 +1,40 @@
+name: CI gastosJSON
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile and package
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build application and package
+        run: mvn --batch-mode --no-transfer-progress clean package
+
+      - name: Verify JAR exists
+        run: |
+          test -f target/gastosJSON-1.0-SNAPSHOT-all.jar
+          ls -lh target/gastosJSON-1.0-SNAPSHOT-all.jar
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gastosJSON-fat-jar
+          path: target/gastosJSON-1.0-SNAPSHOT-all.jar
+          if-no-files-found: error
