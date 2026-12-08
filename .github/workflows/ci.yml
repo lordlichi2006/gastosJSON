@@ -15,10 +15,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Java 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
@@ -26,7 +26,14 @@ jobs:
 
       - name: Build application and package
         run: mvn --batch-mode --no-transfer-progress clean package
-
+        
+      - name: Inspect generated files
+        run: |
+          echo "Files generated in target:"
+          ls -lah target/
+          echo "Available JAR files:"
+          find target -type f -name "*.jar"
+          
       - name: Verify JAR exists
         run: |
           test -f target/gastosJSON-1.0-SNAPSHOT-all.jar
