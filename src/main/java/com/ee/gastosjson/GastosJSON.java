@@ -14,7 +14,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class GastosJSON {
-
+    ERROR
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
